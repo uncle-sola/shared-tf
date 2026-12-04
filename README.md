@@ -3,6 +3,16 @@
 This module allows the Azure naming convention to be simplified by
 using module calls to generate the required names.
 
+## Repository layout
+
+| Module | Path | Source |
+|---|---|---|
+| Naming | `modules/naming` | `git::https://github.com/uncle-sola/shared-tf.git//modules/naming?ref=vX.X.X` |
+| Diagnostics | `modules/diagnostics` | `git::https://github.com/uncle-sola/shared-tf.git//modules/diagnostics?ref=vX.X.X` |
+
+> **v2.0.0 breaking change:** the naming module moved from the repository root to `modules/naming`.
+> Callers moving from v1.x must add `//modules/naming` to the module `source`. The outputs are unchanged.
+
 ## Overview
 
 The module requires three arguments  which it uses to calculate names in an output variable.
@@ -24,10 +34,10 @@ are applied.
 
 ```hcl
 module "naming" {
-    source          = "git::https://dev.azure.com/prg-cloud/Terraform/_git/Beta.Framework.NamingConvention?ref=vX.X.X"
-    department_code = "INF"
-    environment     = var.environment
-    region          = var.region
+    source       = "git::https://github.com/uncle-sola/shared-tf.git//modules/naming?ref=vX.X.X"
+    project_code = "EOB"
+    environment  = var.environment
+    region       = var.region
 }
 ```
 

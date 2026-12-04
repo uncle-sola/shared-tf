@@ -1,5 +1,5 @@
 module "naming" {
-  source       = "../"
+  source       = "../modules/naming"
   environment  = "Dev"
   project_code = "ALP"
   region       = "west europe"
@@ -26,7 +26,7 @@ output "landing_zone_virtual_network" {
 }
 
 module "naming_upper" {
-  source       = "../"
+  source       = "../modules/naming"
   environment  = "DEV"
   project_code = "WHS"
   region       = "westeurope"
