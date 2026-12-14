@@ -6,9 +6,10 @@ variable "project_code" {
       "API",
       "ALP",
       "EOB",
+      "IDP",
       "WHS"
     ], var.project_code)
-    error_message = "project_code should be set to one of 'API', 'ALP', 'EOB', 'WHS'."
+    error_message = "project_code should be set to one of 'API', 'ALP', 'EOB', 'IDP', 'WHS'."
   }
 }
 
